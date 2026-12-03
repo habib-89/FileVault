@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Left-hand marketing panel shared by the Login and Register screens. -->
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           styleClass="brand-panel" minWidth="400" prefWidth="460" maxWidth="460">
+
+    <VBox styleClass="brand-content" spacing="34" alignment="CENTER_LEFT">
+        <HBox spacing="14" alignment="CENTER_LEFT">
+            <StackPane styleClass="logo-mark"><Region styleClass="icon, icon-lg, icon-white, ic-shield"/></StackPane>
+            <Label text="FileVault" styleClass="brand-name"/>
+        </HBox>
+
+        <VBox spacing="12">
+            <Label text="Your files, safe and always within reach." styleClass="brand-headline" wrapText="true"/>
+            <Label text="Store, organise and share your documents, photos and videos from one secure place."
+                   styleClass="brand-sub" wrapText="true"/>
+        </VBox>
+
+        <VBox spacing="18">
+            <HBox spacing="14" alignment="CENTER_LEFT">
+                <StackPane styleClass="feature-box"><Region styleClass="icon, icon-white, ic-lock"/></StackPane>
+                <VBox spacing="2"><Label text="Private by default" styleClass="feature-title"/>
+                    <Label text="Passwords are salted and hashed." styleClass="feature-desc"/></VBox>
+            </HBox>
+            <HBox spacing="14" alignment="CENTER_LEFT">
+                <StackPane styleClass="feature-box"><Region styleClass="icon, icon-white, ic-share"/></StackPane>
+                <VBox spacing="2"><Label text="Share in one click" styleClass="feature-title"/>
+                    <Label text="Send any file to another user instantly." styleClass="feature-desc"/></VBox>
+            </HBox>
+            <HBox spacing="14" alignment="CENTER_LEFT">
+                <StackPane styleClass="feature-box"><Region styleClass="icon, icon-white, ic-restore"/></StackPane>
+                <VBox spacing="2"><Label text="Nothing is lost by accident" styleClass="feature-title"/>
+                    <Label text="Deleted items wait in the recycle bin." styleClass="feature-desc"/></VBox>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <Label text="Secure file management" styleClass="brand-footer" StackPane.alignment="BOTTOM_LEFT"/>
+</StackPane>

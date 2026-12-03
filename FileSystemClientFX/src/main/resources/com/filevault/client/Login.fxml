@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.filevault.client.LoginController" styleClass="app-root">
+
+    <fx:include source="BrandPanel.fxml"/>
+
+    <StackPane HBox.hgrow="ALWAYS" styleClass="auth-pane">
+        <VBox styleClass="auth-form" spacing="20" maxWidth="440" StackPane.alignment="CENTER">
+
+            <VBox spacing="6">
+                <Label text="Welcome back" styleClass="h1"/>
+                <Label text="Sign in to access your files." styleClass="muted"/>
+            </VBox>
+
+            <HBox fx:id="messageBox" styleClass="banner, banner-error" alignment="CENTER_LEFT"
+                  visible="false" managed="false">
+                <Region styleClass="icon, ic-error"/>
+                <Label fx:id="messageLabel" wrapText="true" HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <VBox spacing="7">
+                <Label text="Username" styleClass="field-label"/>
+                <StackPane alignment="CENTER_LEFT">
+                    <TextField fx:id="usernameField" promptText="Enter your username" styleClass="input"
+                               onAction="#handleLogin"/>
+                    <Region styleClass="icon, ic-person, input-icon" StackPane.alignment="CENTER_LEFT">
+                        <StackPane.margin><Insets left="14"/></StackPane.margin>
+                    </Region>
+                </StackPane>
+            </VBox>
+
+            <VBox spacing="7">
+                <Label text="Password" styleClass="field-label"/>
+                <StackPane alignment="CENTER_LEFT">
+                    <PasswordField fx:id="passwordField" promptText="Enter your password"
+                                   styleClass="input, input-password" onAction="#handleLogin"/>
+                    <TextField fx:id="passwordReveal" promptText="Enter your password"
+                               styleClass="input, input-password" onAction="#handleLogin"/>
+                    <Region styleClass="icon, ic-lock, input-icon" StackPane.alignment="CENTER_LEFT">
+                        <StackPane.margin><Insets left="14"/></StackPane.margin>
+                    </Region>
+                    <Button fx:id="eyeButton" styleClass="input-eye" StackPane.alignment="CENTER_RIGHT">
+                        <StackPane.margin><Insets right="5"/></StackPane.margin>
+                    </Button>
+                </StackPane>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT">
+                <CheckBox fx:id="rememberCheck" text="Remember my username"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button fx:id="serverToggle" text="Server settings" styleClass="link-button"
+                        onAction="#handleToggleServer"/>
+            </HBox>
+
+            <!-- connection settings (collapsed by default) -->
+            <HBox fx:id="serverBox" spacing="10" visible="false" managed="false">
+                <VBox spacing="7" HBox.hgrow="ALWAYS">
+                    <Label text="Server address" styleClass="field-label"/>
+                    <TextField fx:id="hostField" promptText="localhost" styleClass="input, input-plain"/>
+                </VBox>
+                <VBox spacing="7" prefWidth="110">
+                    <Label text="Port" styleClass="field-label"/>
+                    <TextField fx:id="portField" promptText="5001" styleClass="input, input-plain"/>
+                </VBox>
+            </HBox>
+
+            <Button fx:id="signInButton" text="Sign in" onAction="#handleLogin"
+                    styleClass="btn, btn-primary, btn-lg" maxWidth="Infinity"/>
+
+            <HBox alignment="CENTER" spacing="6">
+                <Label text="Don't have an account?" styleClass="muted-sm"/>
+                <Button text="Create one" styleClass="link-button" onAction="#handleShowRegister"/>
+            </HBox>
+        </VBox>
+    </StackPane>
+</HBox>

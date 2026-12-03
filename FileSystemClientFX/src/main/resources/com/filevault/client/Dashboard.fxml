@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.media.MediaView?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.filevault.client.DashboardController" styleClass="app-root">
+
+    <BorderPane>
+
+        <!-- ============================== SIDEBAR ============================== -->
+        <left>
+            <VBox styleClass="sidebar" prefWidth="250" minWidth="250" maxWidth="250">
+
+                <HBox styleClass="sidebar-brand" alignment="CENTER_LEFT">
+                    <StackPane styleClass="logo-mark-sm"><Region styleClass="icon, icon-white, ic-shield"/></StackPane>
+                    <Label text="FileVault" styleClass="sidebar-brand-text"/>
+                </HBox>
+
+                <VBox styleClass="sidebar-section">
+                    <Label text="LIBRARY" styleClass="section-label">
+                        <VBox.margin><Insets bottom="6" top="4"/></VBox.margin>
+                    </Label>
+                    <Button fx:id="navFiles" text="My files" onAction="#handleNavFiles" styleClass="nav-item, nav-item-active" maxWidth="Infinity">
+                        <graphic><Region styleClass="icon, ic-folder"/></graphic>
+                    </Button>
+                    <Button fx:id="navShared" text="Shared with me" onAction="#handleNavShared" styleClass="nav-item" maxWidth="Infinity">
+                        <graphic><Region styleClass="icon, ic-people"/></graphic>
+                    </Button>
+                    <Button fx:id="navBin" text="Recycle bin" onAction="#handleNavBin" styleClass="nav-item" maxWidth="Infinity">
+                        <graphic><Region styleClass="icon, ic-delete"/></graphic>
+                    </Button>
+                </VBox>
+
+                <VBox fx:id="adminSection" styleClass="sidebar-section" visible="false" managed="false">
+                    <Label text="ADMINISTRATION" styleClass="section-label">
+                        <VBox.margin><Insets bottom="6" top="8"/></VBox.margin>
+                    </Label>
+                    <Button text="Admin panel" onAction="#handleOpenAdmin" styleClass="nav-item" maxWidth="Infinity">
+                        <graphic><Region styleClass="icon, ic-settings"/></graphic>
+                    </Button>
+                </VBox>
+
+                <Pane VBox.vgrow="ALWAYS"/>
+
+                <VBox spacing="10" style="-fx-padding: 0 12 12 12;">
+                    <VBox styleClass="storage-card">
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Region styleClass="icon, icon-sm, ic-cloud"/>
+                            <Label text="Storage" styleClass="storage-title"/>
+                            <Pane HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="storagePercent" styleClass="storage-value"/>
+                        </HBox>
+                        <ProgressBar fx:id="storageBar" progress="0" styleClass="storage-bar" maxWidth="Infinity"/>
+                        <Label fx:id="storageText" text="Calculating…" styleClass="muted-sm"/>
+                    </VBox>
+                    <Button fx:id="themeButton" onAction="#handleToggleTheme" styleClass="nav-item" maxWidth="Infinity"/>
+                </VBox>
+
+                <HBox styleClass="user-card" alignment="CENTER_LEFT">
+                    <StackPane fx:id="avatar" styleClass="avatar"><Label fx:id="avatarLabel" styleClass="avatar-label"/></StackPane>
+                    <VBox spacing="1" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                        <Label fx:id="userName" styleClass="user-name" maxWidth="110"/>
+                        <Label fx:id="userRole" styleClass="user-role"/>
+                    </VBox>
+                    <Button onAction="#handleLogout" styleClass="btn, btn-ghost, btn-icon-sm">
+                        <graphic><Region styleClass="icon, ic-logout"/></graphic>
+                        <tooltip><Tooltip text="Sign out"/></tooltip>
+                    </Button>
+                </HBox>
+            </VBox>
+        </left>
+
+        <!-- =============================== MAIN =============================== -->
+        <center>
+            <VBox styleClass="main">
+
+                <!-- header: breadcrumb + search -->
+                <HBox fx:id="header" styleClass="header" alignment="CENTER_LEFT">
+                    <HBox fx:id="breadcrumb" styleClass="breadcrumb" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS"/>
+                    <StackPane alignment="CENTER_LEFT" prefWidth="290" minWidth="200">
+                        <TextField fx:id="searchField" promptText="Search in this folder" styleClass="input, input-compact"/>
+                        <Region styleClass="icon, icon-sm, ic-search, input-icon" StackPane.alignment="CENTER_LEFT">
+                            <StackPane.margin><Insets left="13"/></StackPane.margin>
+                        </Region>
+                    </StackPane>
+                </HBox>
+
+                <!-- toolbar (buttons are shown/hidden per view by the controller) -->
+                <HBox fx:id="toolbar" styleClass="toolbar">
+                    <Button fx:id="uploadBtn" text="Upload" onAction="#handleUpload" styleClass="btn, btn-primary">
+                        <graphic><Region styleClass="icon, ic-upload"/></graphic>
+                    </Button>
+                    <Button fx:id="newFolderBtn" text="New folder" onAction="#handleNewFolder" styleClass="btn, btn-secondary">
+                        <graphic><Region styleClass="icon, ic-folder-plus"/></graphic>
+                    </Button>
+                    <Separator fx:id="sepA" orientation="VERTICAL" styleClass="toolbar-sep"/>
+                    <Button fx:id="downloadBtn" text="Download" onAction="#handleDownload" styleClass="btn, btn-ghost">
+                        <graphic><Region styleClass="icon, ic-download"/></graphic>
+                    </Button>
+                    <Button fx:id="shareBtn" text="Share" onAction="#handleShare" styleClass="btn, btn-ghost">
+                        <graphic><Region styleClass="icon, ic-share"/></graphic>
+                    </Button>
+                    <Button fx:id="renameBtn" text="Rename" onAction="#handleRename" styleClass="btn, btn-ghost">
+                        <graphic><Region styleClass="icon, ic-edit"/></graphic>
+                    </Button>
+                    <Button fx:id="moveBtn" text="Move" onAction="#handleMove" styleClass="btn, btn-ghost">
+                        <graphic><Region styleClass="icon, ic-folder-move"/></graphic>
+                    </Button>
+                    <Button fx:id="deleteBtn" text="Delete" onAction="#handleDelete" styleClass="btn, btn-ghost-danger">
+                        <graphic><Region styleClass="icon, ic-delete"/></graphic>
+                    </Button>
+                    <Button fx:id="restoreBtn" text="Restore" onAction="#handleRestore" styleClass="btn, btn-secondary">
+                        <graphic><Region styleClass="icon, ic-restore"/></graphic>
+                    </Button>
+                    <Button fx:id="purgeBtn" text="Delete forever" onAction="#handlePurge" styleClass="btn, btn-ghost-danger">
+                        <graphic><Region styleClass="icon, ic-delete"/></graphic>
+                    </Button>
+                    <Button fx:id="emptyBinBtn" text="Empty bin" onAction="#handleEmptyBin" styleClass="btn, btn-ghost-danger"/>
+                    <Pane HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="upBtn" onAction="#handleGoUp" styleClass="btn, btn-ghost, btn-icon">
+                        <graphic><Region styleClass="icon, ic-up"/></graphic>
+                        <tooltip><Tooltip text="Parent folder (Backspace)"/></tooltip>
+                    </Button>
+                    <Button onAction="#handleRefresh" styleClass="btn, btn-ghost, btn-icon">
+                        <graphic><Region styleClass="icon, ic-refresh"/></graphic>
+                        <tooltip><Tooltip text="Refresh (F5)"/></tooltip>
+                    </Button>
+                </HBox>
+
+                <!-- transfer progress -->
+                <HBox fx:id="transferBar" styleClass="transfer-bar" visible="false" managed="false">
+                    <VBox.margin><Insets left="24" right="24" bottom="12"/></VBox.margin>
+                    <StackPane styleClass="transfer-box"><Region fx:id="transferIcon" styleClass="icon, ic-upload"/></StackPane>
+                    <VBox spacing="7" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                        <Label fx:id="transferTitle" styleClass="transfer-title"/>
+                        <ProgressBar fx:id="transferProgress" maxWidth="Infinity" progress="0"/>
+                    </VBox>
+                    <Label fx:id="transferPercent" styleClass="transfer-percent" minWidth="40" alignment="CENTER_RIGHT"/>
+                </HBox>
+
+                <!-- content area: file list + details, or the video player -->
+                <StackPane VBox.vgrow="ALWAYS">
+                    <VBox.margin><Insets left="24" right="24" bottom="16"/></VBox.margin>
+
+                    <HBox fx:id="fileView" spacing="16">
+                        <StackPane fx:id="tableHost" HBox.hgrow="ALWAYS" styleClass="content-card">
+                            <TableView fx:id="fileTable" styleClass="file-table">
+                                <columns>
+                                    <TableColumn fx:id="nameColumn" text="NAME" prefWidth="420" minWidth="200"/>
+                                    <TableColumn fx:id="modifiedColumn" text="MODIFIED" prefWidth="170" minWidth="120"/>
+                                    <TableColumn fx:id="sizeColumn" text="SIZE" prefWidth="100" minWidth="80"/>
+                                </columns>
+                            </TableView>
+                            <VBox fx:id="dropHint" styleClass="drop-hint" visible="false" mouseTransparent="true">
+                                <Region styleClass="icon, icon-xl, ic-upload, tone-accent-icon"/>
+                                <Label text="Drop files to upload" styleClass="empty-title"/>
+                            </VBox>
+                        </StackPane>
+
+                        <VBox fx:id="detailsPanel" styleClass="details-panel" prefWidth="290" minWidth="290" maxWidth="290">
+                            <Label text="DETAILS" styleClass="panel-title"/>
+                            <StackPane styleClass="preview-box" prefHeight="190" minHeight="190" maxHeight="190">
+                                <ImageView fx:id="imagePreview" fitWidth="252" fitHeight="170" preserveRatio="true" visible="false"/>
+                                <Region fx:id="previewIcon" styleClass="icon, icon-xl, ic-file"/>
+                                <ProgressIndicator fx:id="previewSpinner" visible="false" maxWidth="26" maxHeight="26"/>
+                            </StackPane>
+                            <VBox spacing="3">
+                                <Label fx:id="detailName" styleClass="detail-name" wrapText="true"/>
+                                <Label fx:id="detailType" styleClass="muted-sm"/>
+                            </VBox>
+                            <VBox fx:id="detailRows"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- video player (replaces the file view while a video plays) -->
+                    <VBox fx:id="videoView" styleClass="video-view" visible="false" managed="false">
+                        <HBox styleClass="video-top">
+                            <Button onAction="#handleCloseVideo" text="Back to files" styleClass="btn, btn-ghost">
+                                <graphic><Region styleClass="icon, ic-back"/></graphic>
+                            </Button>
+                            <Label fx:id="videoTitle" styleClass="video-title"/>
+                        </HBox>
+                        <StackPane fx:id="videoStage" styleClass="video-stage" VBox.vgrow="ALWAYS" minHeight="0" minWidth="0">
+                            <MediaView fx:id="mediaView" preserveRatio="true"/>
+                        </StackPane>
+                        <VBox styleClass="video-controls">
+                            <Slider fx:id="seekSlider" min="0" value="0"/>
+                            <HBox alignment="CENTER" spacing="12">
+                                <Label fx:id="timeLabel" text="00:00 / 00:00" styleClass="video-time" minWidth="110"/>
+                                <Pane HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="rewindBtn" onAction="#handleRewind" styleClass="player-btn">
+                                    <graphic><Region styleClass="icon, ic-rewind"/></graphic>
+                                    <tooltip><Tooltip text="Back 10 seconds"/></tooltip>
+                                </Button>
+                                <Button fx:id="playBtn" onAction="#handlePlayPause" styleClass="player-btn, player-btn-main">
+                                    <graphic><Region styleClass="icon, icon-lg, ic-play"/></graphic>
+                                </Button>
+                                <Button fx:id="forwardBtn" onAction="#handleForward" styleClass="player-btn">
+                                    <graphic><Region styleClass="icon, ic-forward"/></graphic>
+                                    <tooltip><Tooltip text="Forward 10 seconds"/></tooltip>
+                                </Button>
+                                <Pane HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="muteBtn" onAction="#handleMute" styleClass="player-btn">
+                                    <graphic><Region styleClass="icon, ic-volume"/></graphic>
+                                </Button>
+                                <Slider fx:id="volumeSlider" min="0" max="100" value="80" prefWidth="110" maxWidth="110"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </StackPane>
+
+                <!-- status bar -->
+                <HBox styleClass="status-bar">
+                    <Region fx:id="statusDot" styleClass="status-dot"/>
+                    <Label fx:id="statusLabel" styleClass="status-text"/>
+                    <Pane HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="countLabel" styleClass="status-text"/>
+                    <Label fx:id="connectionLabel" styleClass="status-text"/>
+                </HBox>
+            </VBox>
+        </center>
+    </BorderPane>
+
+    <!-- toast notifications float above everything -->
+    <VBox fx:id="toastHost" styleClass="toast-host" StackPane.alignment="TOP_RIGHT"
+          maxWidth="-Infinity" maxHeight="-Infinity" pickOnBounds="false" prefWidth="380"/>
+</StackPane>

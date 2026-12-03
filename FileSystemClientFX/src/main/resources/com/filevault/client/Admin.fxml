@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.filevault.client.AdminController" styleClass="app-root">
+    <VBox>
+        <HBox alignment="CENTER_LEFT" spacing="14" style="-fx-padding: 22 24 14 24;">
+            <StackPane styleClass="logo-mark-sm"><Region styleClass="icon, icon-white, ic-settings"/></StackPane>
+            <VBox spacing="2">
+                <Label text="Administration" styleClass="h2"/>
+                <Label text="Manage accounts and inspect stored files." styleClass="muted-sm"/>
+            </VBox>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label text="Administrator" styleClass="role-badge"/>
+            <Button text="Refresh" onAction="#handleRefresh" styleClass="btn, btn-secondary">
+                <graphic><Region styleClass="icon, ic-refresh"/></graphic>
+            </Button>
+        </HBox>
+
+        <HBox spacing="16" VBox.vgrow="ALWAYS">
+            <VBox.margin><Insets left="24" right="24" bottom="16"/></VBox.margin>
+
+            <!-- users -->
+            <VBox styleClass="admin-pane" prefWidth="340" minWidth="300" maxWidth="380">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="USERS" styleClass="panel-title"/>
+                    <Pane HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="userCount" styleClass="muted-sm"/>
+                </HBox>
+                <TableView fx:id="userTable" styleClass="file-table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="userColumn" text="USERNAME" prefWidth="170"/>
+                        <TableColumn fx:id="storageColumn" text="STORAGE" prefWidth="100"/>
+                    </columns>
+                </TableView>
+                <Button fx:id="deleteUserBtn" text="Delete user" onAction="#handleDeleteUser"
+                        styleClass="btn, btn-ghost-danger" maxWidth="Infinity" disable="true">
+                    <graphic><Region styleClass="icon, ic-delete"/></graphic>
+                </Button>
+            </VBox>
+
+            <!-- selected user's files -->
+            <VBox styleClass="admin-pane" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Button fx:id="upBtn" onAction="#handleUp" styleClass="btn, btn-ghost, btn-icon-sm" disable="true">
+                        <graphic><Region styleClass="icon, ic-back"/></graphic>
+                        <tooltip><Tooltip text="Parent folder"/></tooltip>
+                    </Button>
+                    <Label fx:id="pathLabel" text="Select a user" styleClass="h2"/>
+                </HBox>
+                <TableView fx:id="fileTable" styleClass="file-table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="nameColumn" text="NAME" prefWidth="320"/>
+                        <TableColumn fx:id="modifiedColumn" text="MODIFIED" prefWidth="150"/>
+                        <TableColumn fx:id="sizeColumn" text="SIZE" prefWidth="90"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+
+        <HBox styleClass="status-bar">
+            <Region fx:id="statusDot" styleClass="status-dot, status-ok"/>
+            <Label fx:id="statusLabel" styleClass="status-text"/>
+        </HBox>
+    </VBox>
+
+    <VBox fx:id="toastHost" styleClass="toast-host" StackPane.alignment="TOP_RIGHT"
+          maxWidth="-Infinity" maxHeight="-Infinity" pickOnBounds="false" prefWidth="380"/>
+</StackPane>

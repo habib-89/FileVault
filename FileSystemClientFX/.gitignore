@@ -1,0 +1,16 @@
+target/
+out/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# local session data (older versions stored credentials here – never commit)
+session.txt
+
+.DS_Store

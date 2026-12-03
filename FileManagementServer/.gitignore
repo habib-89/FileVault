@@ -1,0 +1,10 @@
+out/
+*.class
+.idea/
+*.iml
+
+# runtime data – never commit
+server_files/
+users.txt
+shared_files.txt
+*.tmp

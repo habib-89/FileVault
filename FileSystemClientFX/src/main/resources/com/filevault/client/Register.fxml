@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.filevault.client.RegisterController" styleClass="app-root">
+
+    <fx:include source="BrandPanel.fxml"/>
+
+    <StackPane HBox.hgrow="ALWAYS" styleClass="auth-pane">
+        <VBox styleClass="auth-form" spacing="18" maxWidth="440" StackPane.alignment="CENTER">
+
+            <VBox spacing="6">
+                <Label text="Create your account" styleClass="h1"/>
+                <Label text="It only takes a moment." styleClass="muted"/>
+            </VBox>
+
+            <HBox fx:id="messageBox" styleClass="banner, banner-error" alignment="CENTER_LEFT"
+                  visible="false" managed="false">
+                <Region fx:id="messageIcon" styleClass="icon, ic-error"/>
+                <Label fx:id="messageLabel" wrapText="true" HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <VBox spacing="7">
+                <Label text="Username" styleClass="field-label"/>
+                <StackPane alignment="CENTER_LEFT">
+                    <TextField fx:id="usernameField" promptText="Choose a username" styleClass="input"/>
+                    <Region styleClass="icon, ic-person, input-icon" StackPane.alignment="CENTER_LEFT">
+                        <StackPane.margin><Insets left="14"/></StackPane.margin>
+                    </Region>
+                </StackPane>
+                <Label text="3–32 characters: letters, digits, dot, dash or underscore." styleClass="muted-sm"/>
+            </VBox>
+
+            <VBox spacing="7">
+                <Label text="Password" styleClass="field-label"/>
+                <StackPane alignment="CENTER_LEFT">
+                    <PasswordField fx:id="passwordField" promptText="At least 6 characters"
+                                   styleClass="input, input-password"/>
+                    <TextField fx:id="passwordReveal" promptText="At least 6 characters"
+                               styleClass="input, input-password"/>
+                    <Region styleClass="icon, ic-lock, input-icon" StackPane.alignment="CENTER_LEFT">
+                        <StackPane.margin><Insets left="14"/></StackPane.margin>
+                    </Region>
+                    <Button fx:id="eyeButton" styleClass="input-eye" StackPane.alignment="CENTER_RIGHT">
+                        <StackPane.margin><Insets right="5"/></StackPane.margin>
+                    </Button>
+                </StackPane>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <HBox fx:id="strengthBars" spacing="5" HBox.hgrow="ALWAYS">
+                        <Region HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Region HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Region HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Region HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    </HBox>
+                    <Label fx:id="strengthLabel" styleClass="muted-sm" minWidth="44"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="7">
+                <Label text="Confirm password" styleClass="field-label"/>
+                <StackPane alignment="CENTER_LEFT">
+                    <PasswordField fx:id="confirmField" promptText="Repeat your password"
+                                   styleClass="input" onAction="#handleRegister"/>
+                    <Region styleClass="icon, ic-lock, input-icon" StackPane.alignment="CENTER_LEFT">
+                        <StackPane.margin><Insets left="14"/></StackPane.margin>
+                    </Region>
+                </StackPane>
+            </VBox>
+
+            <Button fx:id="createButton" text="Create account" onAction="#handleRegister"
+                    styleClass="btn, btn-primary, btn-lg" maxWidth="Infinity"/>
+
+            <HBox alignment="CENTER" spacing="6">
+                <Label text="Already have an account?" styleClass="muted-sm"/>
+                <Button text="Sign in" styleClass="link-button" onAction="#handleBackToLogin"/>
+            </HBox>
+        </VBox>
+    </StackPane>
+</HBox>
